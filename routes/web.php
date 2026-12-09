@@ -21,3 +21,15 @@ Route::get('/nivel1/medicamentos/laboratorio/{laboratorio}', function($laborator
     $medicamentos = DB::select('SELECT * FROM medicamentos WHERE laboratorio LIKE ? ', ['%' . $laboratorio . '%']);
     return response()->json($medicamentos);
 });
+
+Route::get('/nivel1/medicamentos/baratos/{precio}', function($precio){
+    $medicamentos = DB::select('SELECT * FROM medicamentos WHERE precio <= ? ORDER BY precio ASC', [$precio]);
+    return response()->json($medicamentos);
+});
+
+Route::get('/nivel1/medicamentos/stats', function(){
+    return response()->json([
+        'total_medicamentos' => DB::table('medicamentos')->count(),
+        'media_de_precio' => DB::table('medicamentos')->avg('precio'),
+    ]);
+});
