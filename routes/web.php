@@ -33,3 +33,7 @@ Route::get('/nivel1/medicamentos/stats', function(){
         'media_de_precio' => DB::table('medicamentos')->avg('precio'),
     ]);
 });
+
+Route::get('/nivel1/medicamentos/insertar', function(){
+    
+});
