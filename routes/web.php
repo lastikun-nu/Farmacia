@@ -12,7 +12,7 @@ Route::get('/nivel1/medicamentos', function(){
     return response()->json($medicamentos);
 });
 
-Route::get('/nivel1/medicamentos/{id}', function($id){
+Route::get('/nivel1/medicamentos/id/{id}', function($id){
     $medicamento = DB::select('SELECT * FROM medicamentos WHERE id = ?', [$id]);
     return response()->json($medicamento);
 });
