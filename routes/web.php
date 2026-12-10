@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
+use App\Models\Medicamentos;
 
 Route::get('/', function () {
     return view('welcome');
@@ -111,6 +112,51 @@ Route::get('/nivel2/medicamentos/eliminar/{id}',function($id){
 });
 
 //Nivel3
+Route::get('/nivel3/medicamentos/',function(){
+    $medicamentos = Medicamentos::all();
+    return response()->json($medicamentos);
+});
+
+Route::get('/nivel3/medicamentos/id/{id}', function($id){
+    $medicamento = Medicamentos::findOrFail($id);
+    //$medicamento = Medicamentos::find($id);
+    return response()->json($medicamento);
+});
+
+Route::get('/nivel3/medicamentos/filtro/{nombre}', function($nombre){
+    $medicamento = Medicamentos::where('nombre', $nombre)->get();
+    return response()->json($medicamento);
+});
+
+Route::get('nivel3/medicamentos/insertar',function(){
+    
+    $medicamento = Medicamentos::create([
+    'nombre' => 'Cetirizina',
+    'laboratorio' => 'Cinfa',
+    'precio' => '2.95',
+    'receta' => true,
+    'stock' => 190,
+    'created_at' => now(),
+    'updated_at' => now() 
+    ]);
+
+    return "Nuevo medicamento ". $medicamento->nombre . " añadido";
+});
+
+Route::get('/nivel3/medicamentos/actualizar/{id}/{precio}', function($id,$precio){
+    $medicamento = Medicamentos::findOrFail($id);
+    $medicamento->precio = $precio;
+    $medicamento->updated_at = now();
+    $medicamento->save();
+    return "Medicamento " . $medicamento->nombre . " precio actualizado";
+});
+
+Route::get('/nivel3/medicamentos/eliminar/{id}',function($id){
+    $medicamento = Medicamentos::findOrFail($id);
+    $medicamento->delete();
+    return "Medicamento " . $medicamento->nombre . " eliminado";
+});
+
 
 
 
