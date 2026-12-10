@@ -29,9 +29,12 @@ Route::get('/nivel1/medicamentos/baratos/{precio}', function($precio){
 });
 
 Route::get('/nivel1/medicamentos/stats', function(){
+    $total = DB::select('SELECT COUNT(*) AS Total_Medicamentos FROM medicamentos');
+    $precioMedia = DB::select('SELECT AVG(precio) AS Precio_Promedia FROM medicamentos');
     return response()->json([
-        'total_medicamentos' => DB::table('medicamentos')->count(),
-        'media_de_precio' => DB::table('medicamentos')->avg('precio'),
+        //Coger primer datos de array(array[0])
+        'total' => $total[0]->Total_Medicamentos,
+        'precioMedia' => $precioMedia[0]->Precio_Promedia
     ]);
 });
 
