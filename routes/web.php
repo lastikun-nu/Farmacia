@@ -6,21 +6,13 @@ use Illuminate\Support\Facades\DB;
 Route::get('/', function () {
     return view('welcome');
 });
-//Orden cambiado
-Route::get('/nivel1/medicamentos/stats', function(){
-    return response()->json([
-        'total_medicamentos' => DB::table('medicamentos')->count(),
-        'media_de_precio' => DB::table('medicamentos')->avg('precio'),
-    ]);
-});
-
 
 Route::get('/nivel1/medicamentos', function(){
     $medicamentos = DB::select('SELECT * FROM medicamentos');
     return response()->json($medicamentos);
 });
 
-Route::get('/nivel1/medicamentos/{id}', function($id){
+Route::get('/nivel1/medicamentos/id/{id}', function($id){
     $medicamento = DB::select('SELECT * FROM medicamentos WHERE id = ?', [$id]);
     return response()->json($medicamento);
 });
@@ -35,6 +27,25 @@ Route::get('/nivel1/medicamentos/baratos/{precio}', function($precio){
     return response()->json($medicamentos);
 });
 
+Route::get('/nivel1/medicamentos/stats', function(){
+    return response()->json([
+        'total_medicamentos' => DB::table('medicamentos')->count(),
+        'media_de_precio' => DB::table('medicamentos')->avg('precio'),
+    ]);
+});
+
+
 Route::get('/nivel1/medicamentos/insertar', function(){
-    
+    DB::insert('INSERT INTO medicamentos(nombre, laboratorio, precio, receta, stock, created_at, updated_at) VALUES("Naproxeno", "Cinfa", "3.25", true, "75", now(), now())');
+    return "Medicamento nueva creada";
+});
+
+Route::get('/nivel1/medicamentos/actualizar/{id}/{precio}', function($id, $precio){
+    DB::update('UPDATE medicamentos SET precio = ? WHERE id = ?',[$precio, $id]);
+    return "Precio de medicamento actualizado";
+});
+
+Route::get('/nivel1/medicamentos/eliminar/{id}', function($id){
+    DB::delete('DELETE FROM medicamentos WHERE id = ?', [$id]);
+    return "Medicamento eliminado";
 });
