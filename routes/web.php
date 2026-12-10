@@ -37,7 +37,7 @@ Route::get('/nivel1/medicamentos/stats', function(){
 
 
 Route::get('/nivel1/medicamentos/insertar', function(){
-    DB::insert('INSERT INTO medicamentos(nombre, laboratorio, precio, receta, stock, created_at, updated_at) VALUES("Naproxeno", "Cinfa", "3.25", true, "75", now(), now())');
+    DB::insert('INSERT INTO medicamentos(nombre, laboratorio, precio, receta, stock, created_at, updated_at) VALUES(?,?,?,?,?,?,?)',["Naproxeno", "Cinfa", "3.25", true, "75", now(), now()]);
     return "Medicamento nueva creada";
 });
 
@@ -156,7 +156,3 @@ Route::get('/nivel3/medicamentos/eliminar/{id}',function($id){
     $medicamento->delete();
     return "Medicamento " . $medicamento->nombre . " eliminado";
 });
-
-
-
-
