@@ -15,4 +15,12 @@ class Medicamentos extends Model
         'receta',
         'stock'
     ];
+
+    protected function casts(){
+        return[
+            'precio' => 'decimal:2',
+            'receta' => 'boolean',
+            'stock' => 'integer'
+        ];
+    }
 }
