@@ -49,3 +49,21 @@ Route::get('/nivel1/medicamentos/eliminar/{id}', function($id){
     DB::delete('DELETE FROM medicamentos WHERE id = ?', [$id]);
     return "Medicamento eliminado";
 });
+
+//Nivel 2
+Route::get('/nivel2/medicamentos', function(){
+    $medicamentos = DB::table('medicamentos')->get();
+    return response()->json($medicamentos);
+});
+
+Route::get('/nivel2/medicamentos/id/{id}', function($id){
+    $medicamento = DB::table('medicamentos')->where('id', $id)->first();
+    return response()->json($medicamento);
+});
+
+Route::get('/nivel2/medicamentos/nombre/{valor}', function($valor){
+    $medicamento = DB::table('medicamentos')->where('nombre', 'LIKE', "%".$valor."%")->first();
+    return response()->json($medicamento);
+});
+
+
