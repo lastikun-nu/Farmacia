@@ -41,7 +41,7 @@ Route::get('/nivel1/medicamentos/insertar', function(){
 });
 
 Route::get('/nivel1/medicamentos/actualizar/{id}/{precio}', function($id, $precio){
-    DB::update('UPDATE medicamentos SET precio = ? WHERE id = ?',[$precio, $id]);
+    DB::update('UPDATE medicamentos SET precio = ?, updated_at = ? WHERE id = ?',[$precio, now(),$id]);
     return "Precio de medicamento actualizado";
 });
 
@@ -64,6 +64,38 @@ Route::get('/nivel2/medicamentos/id/{id}', function($id){
 Route::get('/nivel2/medicamentos/nombre/{valor}', function($valor){
     $medicamento = DB::table('medicamentos')->where('nombre', 'LIKE', "%".$valor."%")->first();
     return response()->json($medicamento);
+});
+
+Route::get('/nivel2/stats', function(){
+    return response()->json([
+    'Total_Medicamentos' => DB::table('medicamentos')->count(),
+    'Promedio_Precio' => DB::table('medicamentos')->avg('precio'),
+    'Precio_Maximo' => DB::table('medicamentos')->max('precio'),
+    'Precio_Minimo' => DB::table('medicamentos')->min('precio')
+    ]);
+});
+
+Route::get('/nivel2/buscar/{nombre}', function($nombre){
+    $medicamentos = DB::table('medicamentos')->where('nombre', 'LIKE' , '%'.$nombre.'%')->get();
+    return response()->json($medicamentos);
+});
+
+
+
+Route::get('/nivel2/medicamentos/insertar',function(){
+    DB::table('medicamentos')->insert([
+        'nombre'=>'Omeprazol',
+        'laboratorio'=>'Cinfa',
+        'precio'=>3.80,
+        'receta'=>true,
+        'stock'=>300,
+        'created_at'=>now(),
+        'updated_at'=>now()
+    ]);
+});
+
+Route::get('/nivel2/medicamentos/actualizar/{id}/{valor}', function(){
+
 });
 
 
