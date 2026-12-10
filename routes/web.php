@@ -92,10 +92,22 @@ Route::get('/nivel2/medicamentos/insertar',function(){
         'created_at'=>now(),
         'updated_at'=>now()
     ]);
+    return "Nuevo medicamento añadido";
 });
 
-Route::get('/nivel2/medicamentos/actualizar/{id}/{valor}', function(){
+Route::get('/nivel2/medicamentos/actualizar/{id}/{precio}', function($id,$precio){
+    DB::table('medicamentos')
+    ->where('id',$id)
+    ->update([
+        'precio'=>$precio, 
+        'updated_at'=>now()
+    ]);
+    return "Medicamento actualizado";
+});
 
+Route::get('/nivel2/medicamentos/eliminar/{id}',function($id){
+    DB::table('medicamentos')->where('id', $id)->delete();
+    return "Medicamento eliminado";
 });
 
 
