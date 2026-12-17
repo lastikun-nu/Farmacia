@@ -29,7 +29,7 @@ class MedicamentosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**
@@ -62,5 +62,15 @@ class MedicamentosController extends Controller
     public function destroy(Medicamentos $medicamentos)
     {
         //
+    }
+
+    public function reglas(){
+        return[
+            'nombre' => ['required', 'string', 'max:255'],
+            'laboratorio' => ['required', 'string', 'max:255'],
+            'precio' => ['required', 'numeric', 'min:0'],
+            'receta' => ['required'],
+            'stock' => ['required', 'integer', 'min:0']
+        ];
     }
 }
