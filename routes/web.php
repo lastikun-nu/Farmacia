@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Models\Medicamentos;
+use App\Http\Controllers\MedicamentosController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -159,3 +160,6 @@ Route::get('/nivel3/medicamentos/eliminar/{id}',function($id){
     $medicamento->delete();
     return "Medicamento " . $medicamento->nombre . " eliminado";
 });
+
+//Ejercicios 11
+Route::resource('Medicamentos', MedicamentosController::class);
