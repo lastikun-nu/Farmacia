@@ -21,7 +21,7 @@ class MedicamentosController extends Controller
      */
     public function create()
     {
-        //
+        return view('medicamentos.create');
     }
 
     /**
@@ -29,7 +29,16 @@ class MedicamentosController extends Controller
      */
     public function store(Request $request)
     {
-        
+        $datos = $request->validate($this->reglas(),[
+            'nombre.required' => 'El nombre es obligatorio',
+            'laboratorio' => 'Nombre de laboratorio es obligatorio',
+            'precio' => 'El preico es obligatorio  no puede menos que 0',
+            'receta' => 'La receta es obligatorio',
+            'stock' => 'El stock es obligatorio y mas que 0'
+        ]);
+        Medicamentos::create($datos);
+        return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento creada');
+
     }
 
     /**
