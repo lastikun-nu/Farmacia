@@ -12,7 +12,8 @@ class MedicamentosController extends Controller
      */
     public function index()
     {
-        //
+        $medicamentos = Medicamentos::orderBy('nombre')->get();
+        return(view('medicamentos.index', compact('medicamentos')));
     }
 
     /**

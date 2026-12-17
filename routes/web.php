@@ -162,4 +162,4 @@ Route::get('/nivel3/medicamentos/eliminar/{id}',function($id){
 });
 
 //Ejercicios 11
-Route::resource('Medicamentos', MedicamentosController::class);
+Route::resource('medicamentos', MedicamentosController::class);
