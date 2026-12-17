@@ -1,14 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <title>@yield('titulo', 'Farmacia')</title>
-</head>
-<body>
-    <nav><a href="{{ route('medicamentos.index') }}">Medicamentos</a></nav>
+@extends('layouts.app')
+
+@section('titulo', 'Medicamentos')
+
+@section('contenido')
 
 @if($medicamentos->isNotEmpty())
-    <table>
+    <table border="1" cellpadding="6">
         <tr>
             <th>Nombre</th>
             <th>Laboratorio</th>
@@ -36,5 +33,3 @@
 @else
 <h1>No hay datos registrado!!</h1>
 @endif
-</body>
-</html>
