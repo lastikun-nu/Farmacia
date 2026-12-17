@@ -8,7 +8,7 @@
 | ¿Cuál te parece más legible? | No, porque el código es más largo y repetitivo. | Más o menos. En algunos casos sí que lo utilizaría. | Sí, porque el código es más claro y fácil de entender. |
 | ¿Cuál usarías en un proyecto real? ¿Por qué? | No lo utilizaría habitualmente porque el código es demasiado largo, tiene mucha repetición y resulta difícil de mantener. Además, no permite trabajar directamente con modelos. | Lo utilizaría en determinadas situaciones, por ejemplo, cuando solo se necesita realizar una consulta sencilla y puntual. | Lo utilizaría porque los modelos están relacionados directamente con la base de datos y permiten realizar operaciones CRUD fácilmente. Además, el código es más corto, claro y fácil de mantener. |
 
-##Ejercicios 11
+##Ejercicios 11  
 Nuno@18-BEREZIN MINGW64 /c/laragon/www/Farmacia (master)
 $ php artisan route:list
 
