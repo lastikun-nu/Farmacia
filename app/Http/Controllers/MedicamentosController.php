@@ -52,15 +52,15 @@ class MedicamentosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Medicamentos $medicamentos)
+    public function edit(Medicamentos $medicamento)
     {
-        return view('medicamentos.edit', compact('medicamentos'));
+        return view('medicamentos.edit', compact('medicamento'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Medicamentos $medicamentos)
+    public function update(Request $request, Medicamentos $medicamento)
     {
          $datos = $request->validate($this->reglas(),[
             'nombre.required' => 'El nombre es obligatorio',
@@ -69,7 +69,7 @@ class MedicamentosController extends Controller
             'receta.required' => 'La receta es obligatorio',
             'stock.required' => 'El stock es obligatorio y mas que 0'
         ]);
-        Medicamentos::update($datos);
+        $medicamento-> update($datos);
         return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento modificado');
     }
 
