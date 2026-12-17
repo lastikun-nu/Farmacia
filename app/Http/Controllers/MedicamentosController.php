@@ -34,11 +34,11 @@ class MedicamentosController extends Controller
             'nombre.required' => 'El nombre es obligatorio',
             'laboratorio.required' => 'Nombre de laboratorio es obligatorio',
             'precio.required' => 'El preico es obligatorio  no puede menos que 0',
+            'receta.required' => 'La receta es obligatorio',
             'stock.required' => 'El stock es obligatorio y mas que 0'
         ]);
         Medicamentos::create($datos);
         return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento creada');
-
     }
 
     /**
@@ -54,7 +54,7 @@ class MedicamentosController extends Controller
      */
     public function edit(Medicamentos $medicamentos)
     {
-        //
+        return view('medicamentos.edit', compact('medicamentos'));
     }
 
     /**
@@ -62,7 +62,15 @@ class MedicamentosController extends Controller
      */
     public function update(Request $request, Medicamentos $medicamentos)
     {
-        //
+         $datos = $request->validate($this->reglas(),[
+            'nombre.required' => 'El nombre es obligatorio',
+            'laboratorio.required' => 'Nombre de laboratorio es obligatorio',
+            'precio.required' => 'El preico es obligatorio  no puede menos que 0',
+            'receta.required' => 'La receta es obligatorio',
+            'stock.required' => 'El stock es obligatorio y mas que 0'
+        ]);
+        Medicamentos::update($datos);
+        return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento modificado');
     }
 
     /**
