@@ -35,9 +35,9 @@ class MedicamentosController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Medicamentos $medicamentos)
+    public function show(Medicamentos $medicamento)
     {
-        //
+        return view('medicamentos.show', compact('medicamento'));
     }
 
     /**
