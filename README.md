@@ -8,7 +8,7 @@
 | ¿Cuál te parece más legible? | No, porque el código es más largo y repetitivo. | Más o menos. En algunos casos sí que lo utilizaría. | Sí, porque el código es más claro y fácil de entender. |
 | ¿Cuál usarías en un proyecto real? ¿Por qué? | No lo utilizaría habitualmente porque el código es demasiado largo, tiene mucha repetición y resulta difícil de mantener. Además, no permite trabajar directamente con modelos. | Lo utilizaría en determinadas situaciones, por ejemplo, cuando solo se necesita realizar una consulta sencilla y puntual. | Lo utilizaría porque los modelos están relacionados directamente con la base de datos y permiten realizar operaciones CRUD fácilmente. Además, el código es más corto, claro y fácil de mantener. |
 
-##Ejercicios 11  
+##Ejercicios 11.1  
 Nuno@18-BEREZIN MINGW64 /c/laragon/www/Farmacia (master)
 $ php artisan route:list
 
@@ -45,3 +45,8 @@ $ php artisan route:list
   GET|HEAD        storage/{path} ............................................................................................ storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:98  
   PUT             storage/{path} .................................................................................... storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:106  
   GET|HEAD        up ................................................................................................................ vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:219  
+
+  ##Ejercicios11.2  
+  Si colocamos la ruta `{id}` antes que la ruta `create`, cuando introducimos `medicamentos/create` en el navegador, Laravel interpretará la palabra `create` como si fuera el ID que queremos buscar. Esto claramente no es correcto.  
+
+  Por eso, podemos colocar la ruta `create` antes que la ruta `{id}` o cambiar la URL de la ruta del ID, por ejemplo, añadiendo `/id/{id}`. De esta manera, evitamos conflictos entre las rutas.  
