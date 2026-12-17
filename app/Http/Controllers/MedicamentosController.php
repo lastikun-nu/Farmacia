@@ -20,8 +20,9 @@ class MedicamentosController extends Controller
      * Show the form for creating a new resource.
      */
     public function create()
-    {
-        return view('medicamentos.create');
+    {   //Generar un objeto vacia para que no sale error en formulario
+        $medicamento = new Medicamentos();
+        return view('medicamentos.create', compact('medicamento'));
     }
 
     /**
@@ -31,10 +32,9 @@ class MedicamentosController extends Controller
     {
         $datos = $request->validate($this->reglas(),[
             'nombre.required' => 'El nombre es obligatorio',
-            'laboratorio' => 'Nombre de laboratorio es obligatorio',
-            'precio' => 'El preico es obligatorio  no puede menos que 0',
-            'receta' => 'La receta es obligatorio',
-            'stock' => 'El stock es obligatorio y mas que 0'
+            'laboratorio.required' => 'Nombre de laboratorio es obligatorio',
+            'precio.required' => 'El preico es obligatorio  no puede menos que 0',
+            'stock.required' => 'El stock es obligatorio y mas que 0'
         ]);
         Medicamentos::create($datos);
         return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento creada');
@@ -78,7 +78,7 @@ class MedicamentosController extends Controller
             'nombre' => ['required', 'string', 'max:255'],
             'laboratorio' => ['required', 'string', 'max:255'],
             'precio' => ['required', 'numeric', 'min:0'],
-            'receta' => ['required'],
+            'receta' => ['required', 'boolean'],
             'stock' => ['required', 'integer', 'min:0']
         ];
     }

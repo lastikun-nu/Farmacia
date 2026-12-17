@@ -22,7 +22,7 @@
 
 <p>
     <label>Receta</label>
-    <input type="checkbox" name="receta" value="1" @checked(old('receta', $medicamento->receta ?? true))>
+    <input type="checkbox" name="receta" value="1" @checked(old('receta', $medicamento->receta ?? 0) == 1)>
 </p>
 
 <p>
