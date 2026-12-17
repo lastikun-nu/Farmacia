@@ -78,7 +78,7 @@ class MedicamentosController extends Controller
      */
     public function destroy(Medicamentos $medicamentos)
     {
-        //
+        
     }
 
     public function reglas(){
