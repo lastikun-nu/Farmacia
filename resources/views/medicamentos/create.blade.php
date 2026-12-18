@@ -4,7 +4,7 @@
 
 @section('contenido')
     <h1>Crear nuevo medicamento</h1>
-    <form action={{ route('medicamentos.store'),$medicamento }} method="POST">
+    <form action={{ route('medicamentos.store') }} method="POST">
         @csrf
         @include('medicamentos._form')
         <button type="submit">Crear</button>

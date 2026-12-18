@@ -1,10 +1,11 @@
-@extends('layouts.app')
-
-@section('titulo', 'Medicamentos')
-
-@section('contenido')
 <!--_form solo para que gente sabe este archivo es compartido por otro archivo-->
-<h1>Crear Medicamento</h1>
+@if ($errors->any())
+    <ul style="color:red">
+        @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+@endif
 <p>
     <label>Nombre</label>
     <input type="text" name="nombre" value="{{ old('nombre', $medicamento->nombre ?? '') }}">
