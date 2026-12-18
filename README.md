@@ -64,4 +64,13 @@ $ php artisan route:list
   | Borrar un registro | Desaparece del listado con aviso | Al hacer clic en el botón de eliminar, aparecerá una ventana emergente para confirmar la eliminación. El registro solo se eliminará si se pulsa el botón de confirmación. |
   | Abrir un id que no existe | Error 404 | 404 Not Found |
   | Quitar @csrf de un formulario | Error 419 (vuelve a ponerlo) | 419 Page Expired |
+
+  ##Ejercicios 18  
+
+  Nombre de proyecto: Farmacia  
+  Nombre de base de datos: Medicamentos  
+  Estructura y ejemplo de BD:  
+  | id | nombre | laboratorio | precio | receta | stock | created_at | updated-at |
+  |---|---|---|---|---|---|---|---|
+  | Dolocatil | Ferrer | 0.66 | 1 | 20.0 | 2026-12-09 11:17:58 | 2026-12-10 11:08:02 |
   
