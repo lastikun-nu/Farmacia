@@ -80,12 +80,15 @@ $ php artisan route:list
   git add.:  
   git commit -m "Start Project":  
   git branch -M main / En mi caso es master:  
-  git remote add origin https://github.com/lastikun-nu/Farmacia.git  
+  git remote add origin https://github.com/lastikun-nu/Farmacia.git(O tus github)  
   git push -u origin main:  
   /.env:  
   php artisan route:list:  
   php artisan migrate:  
   php artisan serve:  
+  https://localhost:8000  
+
+  3).
   
   
 
