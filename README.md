@@ -46,10 +46,16 @@ $ php artisan route:list
   PUT             storage/{path} .................................................................................... storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:106  
   GET|HEAD        up ................................................................................................................ vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:219  
 
-  ##Ejercicios11.2  
+  ##Ejercicios 11.2  
   Si colocamos la ruta `{id}` antes que la ruta `create`, cuando introducimos `medicamentos/create` en el navegador, Laravel interpretará la palabra `create` como si fuera el ID que queremos buscar. Esto claramente no es correcto.  
 
   Por eso, podemos colocar la ruta `create` antes que la ruta `{id}` o cambiar la URL de la ruta del ID, por ejemplo, añadiendo `/id/{id}`. De esta manera, evitamos conflictos entre las rutas.  
 
-  ##Ejercicios13  
+  ##Ejercicios 13  
   Se mostrar un EROR 404  
+
+  ##Ejercicios 17  
+  | Prueba | Resultado esperado | Resultado obtenido |
+  |---|---|---|
+  | Enviar el alta vacío | Errores de validación, nada se guarda | Mostrará en rojo y en español qué campos no cumplen los requisitos, por ejemplo, si falta el nombre. |
+  
