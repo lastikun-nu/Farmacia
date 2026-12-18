@@ -66,11 +66,29 @@ $ php artisan route:list
   | Quitar @csrf de un formulario | Error 419 (vuelve a ponerlo) | 419 Page Expired |
 
   ##Ejercicios 18  
-
+  1).Titulo  
   Nombre de proyecto: Farmacia  
   Nombre de base de datos: Medicamentos  
   Estructura y ejemplo de BD:  
   | id | nombre | laboratorio | precio | receta | stock | created_at | updated-at |
   |---|---|---|---|---|---|---|---|
   | 1 |Dolocatil | Ferrer | 0.66 | 1 | 20.0 | 2026-12-09 11:17:58 | 2026-12-10 11:08:02 |
+
+  2).Como ejecutarlo  
+  Comandos en orden:  
+  git init:  
+  git add.:  
+  git commit -m "Start Project":  
+  git branch -M main / En mi caso es master:  
+  git remote add origin https://github.com/lastikun-nu/Farmacia.git  
+  git push -u origin main:  
+  /.env:  
+  php artisan route:list:  
+  php artisan migrate:  
+  php artisan serve:  
+  
+  
+
+  
+
   
