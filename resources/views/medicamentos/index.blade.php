@@ -29,7 +29,8 @@
                     <td>
                         <a href="{{ route('medicamentos.show', $medicamento) }}">Ver</a>
                         <a href="{{ route('medicamentos.edit', $medicamento) }}">Editar</a>
-                        <form action="{{ route('medicamentos.destroy', $medicamento) }}" method="POST" style="display:inline">
+                        <form action="{{ route('medicamentos.destroy', $medicamento) }}" method="POST" style="display:inline" 
+                        onsubmit = "return confirm('¿Estas seguro a eliminiar este medicamento?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit">Borrar</button>

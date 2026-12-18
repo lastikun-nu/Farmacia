@@ -76,9 +76,10 @@ class MedicamentosController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Medicamentos $medicamentos)
+    public function destroy(Medicamentos $medicamento)
     {
-        
+        $medicamento->delete();
+        return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento eliminado');
     }
 
     public function reglas(){
