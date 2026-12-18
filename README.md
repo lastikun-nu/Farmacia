@@ -62,4 +62,6 @@ $ php artisan route:list
   | Alta válida	| Aparece en el listado con aviso | Redirige automáticamente a la vista index, muestra un mensaje indicando que se ha creado correctamente en la parte superior de la página y el nuevo registro también aparece en la tabla. |
   | Editar y cambiar un valor | El listado muestra el valor nuevo | Después de guardar, vuelve automáticamente a la vista index, muestra un mensaje indicando que la modificación se ha realizado correctamente y actualiza los datos correspondientes en la tabla. |
   | Borrar un registro | Desaparece del listado con aviso | Al hacer clic en el botón de eliminar, aparecerá una ventana emergente para confirmar la eliminación. El registro solo se eliminará si se pulsa el botón de confirmación. |
+  | Abrir un id que no existe | Error 404 | 404 Not Found |
+  | Quitar @csrf de un formulario | Error 419 (vuelve a ponerlo) | 419 Page Expired |
   
