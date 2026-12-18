@@ -72,5 +72,5 @@ $ php artisan route:list
   Estructura y ejemplo de BD:  
   | id | nombre | laboratorio | precio | receta | stock | created_at | updated-at |
   |---|---|---|---|---|---|---|---|
-  | Dolocatil | Ferrer | 0.66 | 1 | 20.0 | 2026-12-09 11:17:58 | 2026-12-10 11:08:02 |
+  | 1 |Dolocatil | Ferrer | 0.66 | 1 | 20.0 | 2026-12-09 11:17:58 | 2026-12-10 11:08:02 |
   
