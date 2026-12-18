@@ -61,4 +61,5 @@ $ php artisan route:list
   | Alta con un número negativo en un campo que no lo admite | Error con tu mensaje | Mostrará en rojo, en español o en inglés por defecto, que el valor de stock o precio no puede ser inferior a 0. |
   | Alta válida	| Aparece en el listado con aviso | Redirige automáticamente a la vista index, muestra un mensaje indicando que se ha creado correctamente en la parte superior de la página y el nuevo registro también aparece en la tabla. |
   | Editar y cambiar un valor | El listado muestra el valor nuevo | Después de guardar, vuelve automáticamente a la vista index, muestra un mensaje indicando que la modificación se ha realizado correctamente y actualiza los datos correspondientes en la tabla. |
+  | Borrar un registro | Desaparece del listado con aviso | Al hacer clic en el botón de eliminar, aparecerá una ventana emergente para confirmar la eliminación. El registro solo se eliminará si se pulsa el botón de confirmación. |
   
