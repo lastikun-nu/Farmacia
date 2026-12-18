@@ -58,4 +58,5 @@ $ php artisan route:list
   | Prueba | Resultado esperado | Resultado obtenido |
   |---|---|---|
   | Enviar el alta vacío | Errores de validación, nada se guarda | Mostrará en rojo y en español qué campos no cumplen los requisitos, por ejemplo, si falta el nombre. |
+  | Alta con un número negativo en un campo que no lo admite | Error con tu mensaje | Mostrará en rojo, en español o en inglés por defecto, que el valor de stock o precio no puede ser inferior a 0. |
   
