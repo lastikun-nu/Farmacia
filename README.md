@@ -123,13 +123,11 @@ Después, los datos obtenidos mediante la búsqueda con `LIKE` se envían de nue
 
    Después, en el archivo Blade, colocamos `{{ $medicamentos->links() }}` al final de la tabla para generar automáticamente los botones de paginación. Esta es una función que Laravel incorpora por defecto.
 
-2. Por ejemplo: `http://localhost:8000/medicamentos?nombre=A&page=2`.
+2. Por ejemplo: `http://localhost:8000/medicamentos?nombre=A&page=2`. Después de introducir los datos de búsqueda, aparecerá el parámetro `page` en la URL, que indica en qué página te encuentras.
 
-3. Después de introducir los datos de búsqueda, aparecerá el parámetro `page` en la URL, que indica en qué página te encuentras.
+3. Como necesitamos adaptar los estilos de paginación al CSS del navegador, debemos configurar Bootstrap manualmente. Laravel utiliza Tailwind CSS por defecto, pero sus estilos no se cargan automáticamente en nuestro proyecto.
 
-4. Como necesitamos adaptar los estilos de paginación al CSS del navegador, debemos configurar Bootstrap manualmente. Laravel utiliza Tailwind CSS por defecto, pero el navegador Google Chrome no incluye sus estilos automáticamente.
-
-5. Utilizamos `->withQueryString()` después de `->paginate(5)`. La función de esta instrucción es conservar los parámetros de búsqueda anteriores cuando cambiamos de página. Así, al pasar a la siguiente página, no perdemos los filtros que habíamos aplicado.
+4. Utilizamos `->withQueryString()` después de `->paginate(5)`. La función de esta instrucción es conservar los parámetros de búsqueda anteriores cuando cambiamos de página. Así, al pasar a la siguiente página, no perdemos los filtros que habíamos aplicado.
   
   
 
