@@ -16,7 +16,7 @@ class MedicamentosController extends Controller
         if($request->nombre){
             $query->where('nombre', 'LIKE', '%' . $request->nombre . '%');      
         }
-            $medicamentos = $query->orderBy('nombre')->get();
+            $medicamentos = $query->orderBy('nombre')->paginate(3)->withQueryString();
             return(view('medicamentos.index', compact('medicamentos')));
     }
 

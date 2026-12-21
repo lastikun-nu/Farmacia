@@ -47,6 +47,7 @@
                 </tr>
             @endforeach
         </table>
+                {{ $medicamentos->links() }}
     @else
         <h1>No hay medicamentos registrado</h1>
     @endif
