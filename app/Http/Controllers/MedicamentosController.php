@@ -13,12 +13,19 @@ class MedicamentosController extends Controller
      */
     public function index(Request $request)
     {
+        $laboratorios = Medicamentos::select('laboratorio')->distinct()->orderBy('laboratorio')->get();
         $query = Medicamentos::query();
-        if($request->nombre){
-            $query->where('nombre', 'LIKE', '%' . $request->nombre . '%');      
-        }
+
+        $query->when($request->nombre, function ($q, $nombre) {
+            $q->where('nombre', 'LIKE', '%' . $nombre . '%');
+        });
+
+        $query->when($request->laboratorio, function ($q, $laboratorio) {
+            $q->where('laboratorio', $laboratorio);
+        });
+
             $medicamentos = $query->orderBy('nombre')->paginate(3)->withQueryString();
-            return(view('medicamentos.index', compact('medicamentos')));
+            return(view('medicamentos.index', compact('medicamentos','laboratorios')));
     }
 
     /**

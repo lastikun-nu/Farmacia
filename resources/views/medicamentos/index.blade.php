@@ -11,6 +11,11 @@
         <form action="{{ route("medicamentos.index") }}" method="GET">
         <label>Filtro</label>
         <input type="text" name="nombre" value="{{ request('nombre') }}" placeholder="Introducir nombre">
+        <select name="laboratorio">
+            @foreach ($laboratorios as $laboratorio)
+            <option value="{{ $laboratorio->laboratorio }}">{{ $laboratorio->laboratorio }}</option>
+            @endforeach
+        </select>
         <button type="submit">Aplicar</button>
         <a href="{{ route('medicamentos.index') }}">Limpiar</a>
         </form>
