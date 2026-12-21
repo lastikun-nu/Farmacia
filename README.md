@@ -76,17 +76,17 @@ $ php artisan route:list
 
   2).Como ejecutarlo  
   Comandos en orden:  
-  git init:  
-  git add.:  
-  git commit -m "Start Project":  
-  git branch -M main / En mi caso es master:  
+  git init: Crear arichivo de git  
+  git add.: Añadir tu archivo/codigo a zona  
+  git commit -m "Start Project": crear commit  
+  git branch -M main / En mi caso es master: Selecciona branch main    
   git remote add origin https://github.com/lastikun-nu/Farmacia.git(O tus github)  
-  git push -u origin main:  
-  /.env:  
-  php artisan route:list:  
-  php artisan migrate:  
-  php artisan serve:  
-  https://localhost:8000  
+  git push -u origin main: Subir tu proyecto a github  
+  /.env: archivo de configuracion  
+  php artisan route:list: Mirar la ruta de laravel  
+  php artisan migrate: Generar base de datos de migration  
+  php artisan serve: Ejecutar servidor de laravel  
+  https://localhost:8000: Entra navegador con este enlace  
 
   3).
   
