@@ -8,7 +8,7 @@
 | ¿Cuál te parece más legible? | No, porque el código es más largo y repetitivo. | Más o menos. En algunos casos sí que lo utilizaría. | Sí, porque el código es más claro y fácil de entender. |
 | ¿Cuál usarías en un proyecto real? ¿Por qué? | No lo utilizaría habitualmente porque el código es demasiado largo, tiene mucha repetición y resulta difícil de mantener. Además, no permite trabajar directamente con modelos. | Lo utilizaría en determinadas situaciones, por ejemplo, cuando solo se necesita realizar una consulta sencilla y puntual. | Lo utilizaría porque los modelos están relacionados directamente con la base de datos y permiten realizar operaciones CRUD fácilmente. Además, el código es más corto, claro y fácil de mantener. |
 
-##Ejercicios 11.1  
+**Ejercicios 11.1**  
 Nuno@18-BEREZIN MINGW64 /c/laragon/www/Farmacia (master)
 $ php artisan route:list
 
@@ -46,16 +46,63 @@ $ php artisan route:list
   PUT             storage/{path} .................................................................................... storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:106  
   GET|HEAD        up ................................................................................................................ vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:219  
 
-  ##Ejercicios 11.2  
+  **Ejercicios 11.2**  
   Si colocamos la ruta `{id}` antes que la ruta `create`, cuando introducimos `medicamentos/create` en el navegador, Laravel interpretará la palabra `create` como si fuera el ID que queremos buscar. Esto claramente no es correcto.  
 
   Por eso, podemos colocar la ruta `create` antes que la ruta `{id}` o cambiar la URL de la ruta del ID, por ejemplo, añadiendo `/id/{id}`. De esta manera, evitamos conflictos entre las rutas.  
 
-  ##Ejercicios 13  
+  **Ejercicios 13**  
   Se mostrar un EROR 404  
 
-  ##Ejercicios 17  
+  **Ejercicios 17**  
   | Prueba | Resultado esperado | Resultado obtenido |
   |---|---|---|
   | Enviar el alta vacío | Errores de validación, nada se guarda | Mostrará en rojo y en español qué campos no cumplen los requisitos, por ejemplo, si falta el nombre. |
+  | Alta con un número negativo en un campo que no lo admite | Error con tu mensaje | Mostrará en rojo, en español o en inglés por defecto, que el valor de stock o precio no puede ser inferior a 0. |
+  | Alta válida	| Aparece en el listado con aviso | Redirige automáticamente a la vista index, muestra un mensaje indicando que se ha creado correctamente en la parte superior de la página y el nuevo registro también aparece en la tabla. |
+  | Editar y cambiar un valor | El listado muestra el valor nuevo | Después de guardar, vuelve automáticamente a la vista index, muestra un mensaje indicando que la modificación se ha realizado correctamente y actualiza los datos correspondientes en la tabla. |
+  | Borrar un registro | Desaparece del listado con aviso | Al hacer clic en el botón de eliminar, aparecerá una ventana emergente para confirmar la eliminación. El registro solo se eliminará si se pulsa el botón de confirmación. |
+  | Abrir un id que no existe | Error 404 | 404 Not Found |
+  | Quitar @csrf de un formulario | Error 419 (vuelve a ponerlo) | 419 Page Expired |
+
+  **Ejercicios 18**  
+  1).Titulo  
+  Nombre de proyecto: Farmacia  
+  Nombre de base de datos: Medicamentos  
+  Estructura y ejemplo de BD:  
+  | id | nombre | laboratorio | precio | receta | stock | created_at | updated-at |
+  |---|---|---|---|---|---|---|---|
+  | 1 |Dolocatil | Ferrer | 0.66 | 1 | 20.0 | 2026-12-09 11:17:58 | 2026-12-10 11:08:02 |
+
+  2).Como ejecutarlo  
+  Comandos en orden:  
+  git init: Crear arichivo de git  
+  git add.: Añadir tu archivo/codigo a zona  
+  git commit -m "Start Project": crear commit  
+  git branch -M main / En mi caso es master: Selecciona branch main    
+  git remote add origin https://github.com/lastikun-nu/Farmacia.git(O tus github)  
+  git push -u origin main: Subir tu proyecto a github  
+  /.env: archivo de configuracion  
+  php artisan route:list: Mirar la ruta de laravel  
+  php artisan migrate: Generar base de datos de migration  
+  php artisan serve: Ejecutar servidor de laravel  
+  https://localhost:8000: Entra navegador con este enlace  
+
+  3).En Ejercicio 11.1  
+
+  4).  
+  1. *Orden de las rutas:* En `routes`, las rutas `/.../create` y `/.../{id}` pueden entrar en conflicto, lo que puede impedir el acceso a la página de creación. Es necesario cambiar el nombre de la ruta o modificar el orden en el que están definidas.  
+
+  2. *CSRF:* En PHP tradicional no había utilizado este sistema, pero en Laravel sirve como mecanismo de protección y verificación de las solicitudes. Si el token CSRF es incorrecto, la página no podrá enviar los datos al backend correctamente.  
+
+  3. *Timestamps:* Laravel puede gestionar automáticamente los campos `created_at` y `updated_at`, generando sus valores al crear o actualizar registros. Anteriormente, tenía que crear y gestionar estas columnas manualmente.
+
+  5).En ejercicios 17  
+
+  6).En ejercicios 11.2  
+  
+  
+
+  
+
   
