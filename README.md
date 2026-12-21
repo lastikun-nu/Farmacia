@@ -89,6 +89,11 @@ $ php artisan route:list
   https://localhost:8000: Entra navegador con este enlace  
 
   3).
+  1. *Orden de las rutas:* En `routes`, las rutas `/.../create` y `/.../{id}` pueden entrar en conflicto, lo que puede impedir el acceso a la página de creación. Es necesario cambiar el nombre de la ruta o modificar el orden en el que están definidas.  
+
+  2. *CSRF:* En PHP tradicional no había utilizado este sistema, pero en Laravel sirve como mecanismo de protección y verificación de las solicitudes. Si el token CSRF es incorrecto, la página no podrá enviar los datos al backend correctamente.  
+
+  3. *Timestamps:* Laravel puede gestionar automáticamente los campos `created_at` y `updated_at`, generando sus valores al crear o actualizar registros. Anteriormente, tenía que crear y gestionar estas columnas manualmente.  
   
   
 
