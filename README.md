@@ -117,6 +117,19 @@ Después, los datos obtenidos mediante la búsqueda con `LIKE` se envían de nue
  4. Como este formulario únicamente envía datos para realizar búsquedas y no modifica la base de datos, no es necesario utilizar el método POST. Por eso utilizo GET, que permite enviar los datos a través de la URL y consultar fácilmente los parámetros utilizados.
 
  5. He utilizado un elemento `select` para crear el desplegable. Primero, mediante `foreach`, se muestran todos los laboratorios existentes en la base de datos, sin tener que escribirlos manualmente. Después, el usuario selecciona el laboratorio que desea buscar y, al pulsar el botón «Aplicar», se envía al controlador el valor seleccionado mediante `value="{{ $laboratorio->laboratorio }}"`. Finalmente, el controlador aplica simultáneamente los filtros de `laboratorio` y `nombre` y devuelve los registros que cumplen ambas condiciones.
+
+**Ejercicios 20**  
+1. Tanto `get()` como `paginate()` permiten obtener datos mediante una consulta, pero `get()` devuelve todos los resultados de una sola vez, mientras que `paginate()` divide automáticamente los resultados en páginas según el número máximo de registros que indiquemos dentro de `paginate()`.
+
+   Después, en el archivo Blade, colocamos `{{ $medicamentos->links() }}` al final de la tabla para generar automáticamente los botones de paginación. Esta es una función que Laravel incorpora por defecto.
+
+2. Por ejemplo: `http://localhost:8000/medicamentos?nombre=A&page=2`.
+
+3. Después de introducir los datos de búsqueda, aparecerá el parámetro `page` en la URL, que indica en qué página te encuentras.
+
+4. Como necesitamos adaptar los estilos de paginación al CSS del navegador, debemos configurar Bootstrap manualmente. Laravel utiliza Tailwind CSS por defecto, pero el navegador Google Chrome no incluye sus estilos automáticamente.
+
+5. Utilizamos `->withQueryString()` después de `->paginate(5)`. La función de esta instrucción es conservar los parámetros de búsqueda anteriores cuando cambiamos de página. Así, al pasar a la siguiente página, no perdemos los filtros que habíamos aplicado.
   
   
 
