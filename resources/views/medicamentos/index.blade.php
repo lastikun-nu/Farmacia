@@ -12,6 +12,7 @@
         <label>Filtro</label>
         <input type="text" name="nombre" value="{{ request('nombre') }}" placeholder="Introducir nombre">
         <select name="laboratorio">
+            <option value="">Todos</option>
             @foreach ($laboratorios as $laboratorio)
             <option value="{{ $laboratorio->laboratorio }}">{{ $laboratorio->laboratorio }}</option>
             @endforeach
