@@ -97,7 +97,7 @@ $ php artisan route:list
 
   3. *Timestamps:* Laravel puede gestionar automáticamente los campos `created_at` y `updated_at`, generando sus valores al crear o actualizar registros. Anteriormente, tenía que crear y gestionar estas columnas manualmente.
 
-  5).En ejercicios 18  
+  5).En ejercicios 17  
 
   6).En ejercicios 11.2  
   
