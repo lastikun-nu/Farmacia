@@ -100,6 +100,23 @@ $ php artisan route:list
   5).En ejercicios 17  
 
   6).En ejercicios 11.2  
+
+  **Ejercicios 19**  
+  1. Por ejemplo, en `/medicamentos?nombre=A&page=1`, he introducido la letra «a» en el campo de búsqueda. En el código, he creado un formulario independiente para el filtro. Este formulario envía el valor «a» al método `index()` del controlador mediante el método GET.
+
+  2. Cuando el controlador recibe este valor, realiza una nueva consulta utilizando la siguiente instrucción:
+
+   ```php
+   $query->where('nombre', 'LIKE', '%' . $request->nombre . '%');
+   ```
+
+   Después, los datos obtenidos mediante la búsqueda con `LIKE` se envían de nuevo a la página a través de la vista. Esto se hace siempre que se detecte que `$request->nombre` contiene algún valor. Si no se introduce ningún dato, no se aplica ningún filtro.
+
+ 3. He utilizado `when()` directamente en la consulta para evitar tener que utilizar varias instrucciones `if` y comprobar por separado si existen valores en `$request->laboratorio` o `$request->nombre`.
+
+ 4. Como este formulario únicamente envía datos para realizar búsquedas y no modifica la base de datos, no es necesario utilizar el método POST. Por eso utilizo GET, que permite enviar los datos a través de la URL y consultar fácilmente los parámetros utilizados.
+
+ 5. He utilizado un elemento `select` para crear el desplegable. Primero, mediante `foreach`, se muestran todos los laboratorios existentes en la base de datos, sin tener que escribirlos manualmente. Después, el usuario selecciona el laboratorio que desea buscar y, al pulsar el botón «Aplicar», se envía al controlador el valor seleccionado mediante `value="{{ $laboratorio->laboratorio }}"`. Finalmente, el controlador aplica simultáneamente los filtros de `laboratorio` y `nombre` y devuelve los registros que cumplen ambas condiciones.
   
   
 
