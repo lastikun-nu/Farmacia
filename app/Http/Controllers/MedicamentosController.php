@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Medicamentos;
 use Illuminate\Http\Request;
+use App\Http\Requests\MedicamentosRequest;
 
 class MedicamentosController extends Controller
 {
@@ -32,17 +33,9 @@ class MedicamentosController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(MedicamentosRequest $request)
     {
-        $datos = $request->validate($this->reglas(),[
-            'nombre.required' => 'El nombre es obligatorio',
-            'laboratorio.required' => 'Nombre de laboratorio es obligatorio',
-            'precio.required' => 'El preico es obligatorio',
-            'percio.min'=> 'El precio no puede ser menos que 0',
-            'receta.required' => 'La receta es obligatorio',
-            'stock.required' => 'El stock es obligatorio',
-            'stock.min' => 'El stock no puede ser menos que 0'
-        ]);
+        $datos = $request->validated();
         Medicamentos::create($datos);
         return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento creada');
     }
@@ -66,17 +59,9 @@ class MedicamentosController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Medicamentos $medicamento)
+    public function update(MedicamentosRequest $request, Medicamentos $medicamento)
     {
-         $datos = $request->validate($this->reglas(),[
-            'nombre.required' => 'El nombre es obligatorio',
-            'laboratorio.required' => 'Nombre de laboratorio es obligatorio',
-            'precio.required' => 'El preico es obligatorio',
-            'percio.min'=> 'El precio no puede ser menos que 0',
-            'receta.required' => 'La receta es obligatorio',
-            'stock.required' => 'El stock es obligatorio',
-            'stock.min' => 'El stock no puede ser menos que 0'
-        ]);
+         $datos = $request->validated();
         $medicamento-> update($datos);
         return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento modificado');
     }
@@ -88,15 +73,5 @@ class MedicamentosController extends Controller
     {
         $medicamento->delete();
         return redirect()->route('medicamentos.index')->with('mensaje', 'Medicamento eliminado');
-    }
-
-    public function reglas(){
-        return[
-            'nombre' => ['required', 'string', 'max:255'],
-            'laboratorio' => ['required', 'string', 'max:255'],
-            'precio' => ['required', 'numeric', 'min:0'],
-            'receta' => ['required', 'boolean'],
-            'stock' => ['required', 'integer', 'min:0']
-        ];
     }
 }
