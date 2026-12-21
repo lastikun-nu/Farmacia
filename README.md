@@ -110,7 +110,7 @@ $ php artisan route:list
    $query->where('nombre', 'LIKE', '%' . $request->nombre . '%');
    ```
 
-   Después, los datos obtenidos mediante la búsqueda con `LIKE` se envían de nuevo a la página a través de la vista. Esto se hace siempre que se detecte que `$request->nombre` contiene algún valor. Si no se introduce ningún dato, no se aplica ningún filtro.
+     Después, los datos obtenidos mediante la búsqueda con `LIKE` se envían de nuevo a la página a través de la vista. Esto se hace siempre que se detecte que `$request->nombre` contiene algún valor. Si no se introduce ningún dato, no se aplica ningún   filtro.
 
  3. He utilizado `when()` directamente en la consulta para evitar tener que utilizar varias instrucciones `if` y comprobar por separado si existen valores en `$request->laboratorio` o `$request->nombre`.
 
