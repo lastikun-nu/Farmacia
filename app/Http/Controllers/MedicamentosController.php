@@ -10,10 +10,14 @@ class MedicamentosController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $medicamentos = Medicamentos::orderBy('nombre')->get();
-        return(view('medicamentos.index', compact('medicamentos')));
+        $query = Medicamentos::query();
+        if($request->nombre){
+            $query->where('nombre', 'LIKE', '%' . $request->nombre . '%');      
+        }
+            $medicamentos = $query->orderBy('nombre')->get();
+            return(view('medicamentos.index', compact('medicamentos')));
     }
 
     /**

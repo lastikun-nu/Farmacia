@@ -7,6 +7,14 @@
     <a href="{{ route('medicamentos.create') }}">Nuevo Medicamento</a>
 
     @if($medicamentos->isNotEmpty())
+
+        <form action="{{ route("medicamentos.index") }}" method="GET">
+        <label>Filtro</label>
+        <input type="text" name="nombre" value="{{ request('nombre') }}" placeholder="Introducir nombre">
+        <button type="submit">Aplicar</button>
+        <a href="{{ route('medicamentos.index') }}">Limpiar</a>
+        </form>
+
         <table border="1" cellpadding="6">
             <tr>
             <th>Nombre</th>
